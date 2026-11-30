@@ -77,7 +77,7 @@ networks:
   default:
     driver: bridge
     name: roboshop
-    extranal: false   #keep true if u have already created n/w manually  
+    external: false   #keep true if u have already created n/w manually  
 volumes:
   mongodb:
   redis:
