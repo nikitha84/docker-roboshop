@@ -8,7 +8,7 @@ services:
     depends_on: 
       - mongodb
   mongodb:
-    builde: ./mongodb
+    build: ./mongodb
     image: nikitha84/mongodb:v1
     container_name:  mongodb
     volumes:
@@ -19,7 +19,7 @@ services:
     volumes:
     - redis:/data
   mysql:
-    builde: ./mysql
+    build: ./mysql
     image: nikitha84/mysql:v1
     container_name:  mysql
     volumes:
@@ -33,28 +33,28 @@ services:
       RABBITMQ_DEFAULT_USER: roboshop
       RABBITMQ_DEFAULT_PASS: roboshop123
     user:
-      builde: ./user
+      build: ./user
       image: nikitha84/user:v1
       container_name: user
       depends_on:
       - mongodb
       - redis  
     cart:
-      builde: ./cart
+      build: ./cart
       image: nikitha84/cart:v1
       container_name: cart
       depends_on:
       - catalogue
       - redis 
     shipping:
-      builde: ./shipping
+      build: ./shipping
       image: nikitha84/shiiping:v1
       container_name: shipping
       depends_on:
       - mysql
       - cart
     payment:
-      builde: ./payment
+      build: ./payment
       image: nikitha84/payment:v1
       container_name: payment
       depends_on:
@@ -62,7 +62,7 @@ services:
       - cart
       - rabbitmq
     frontend:
-      builde: ./frontend
+      build: ./frontend
       image: nikitha84/frontend:v1
       container_name: frontend
       ports: 
