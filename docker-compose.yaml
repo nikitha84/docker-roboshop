@@ -73,7 +73,7 @@ services:
       - catalogue
       - shipping
       - payment   
-network:
+networks:
   default:
     driver: bridge
     name: roboshop
