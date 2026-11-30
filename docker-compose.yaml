@@ -1,85 +1,85 @@
-services:
-  catalogue:
-    build:
-      context: ./catalogue
-      dockerfile: Dockerfile
-    image: nikitha84/catalogue:v1
-    container_name: catalogue
-    depends_on: 
-      - mongodb
-  mongodb:
-    build: ./mongodb
-    image: nikitha84/mongodb:v1
-    container_name:  mongodb
-    volumes:
-      - mongodb:/data/db
-  redis:
-    image: redis:7.0
-    container_name:  redis
-    volumes:
-    - redis:/data
-  mysql:
-    build: ./mysql
-    image: nikitha84/mysql:v1
-    container_name:  mysql
-    volumes:
-    - mysql:/var/lib/mysql
-  rabbitmq:
-    image: rabbitmq:3
-    container_name:  rabbitmq
-    volumes:
-    - rabbitmq:/var/lib/rabbitmq
-    environment:
-      RABBITMQ_DEFAULT_USER: roboshop
-      RABBITMQ_DEFAULT_PASS: roboshop123
-  user:
-    build: ./user
-    image: nikitha84/user:v1
-    container_name: user
-    depends_on:
-      - mongodb
-      - redis  
-  cart:
-    build: ./cart
-    image: nikitha84/cart:v1
-    container_name: cart
-    depends_on:
-      - catalogue
-      - redis 
-  shipping:
-    build: ./shipping
-    image: nikitha84/shiiping:v1
-    container_name: shipping
-    depends_on:
-      - mysql
-      - cart
-  payment:
-    build: ./payment
-    image: nikitha84/payment:v1
-    container_name: payment
-    depends_on:
-      - user
-      - cart
-      - rabbitmq
-  frontend:
-    build: ./frontend
-    image: nikitha84/frontend:v1
-    container_name: frontend
-    ports: 
-      - "80:80"
-    depends_on: 
-      - user
-      - cart
-      - catalogue
-      - shipping
-      - payment   
-networks:
-  default:
-    driver: bridge
-    name: roboshop
-    external: false   #keep true if u have already created n/w manually  
-volumes:
-  mongodb:
-  redis:
-  mysql:
-  rabbitmq:
+# services:
+#   catalogue:
+#     build:
+#       context: ./catalogue
+#       dockerfile: Dockerfile
+#     image: nikitha84/catalogue:v1
+#     container_name: catalogue
+#     depends_on: 
+#       - mongodb
+#   mongodb:
+#     build: ./mongodb
+#     image: nikitha84/mongodb:v1
+#     container_name:  mongodb
+#     volumes:
+#       - mongodb:/data/db
+#   redis:
+#     image: redis:7.0
+#     container_name:  redis
+#     volumes:
+#     - redis:/data
+#   mysql:
+#     build: ./mysql
+#     image: nikitha84/mysql:v1
+#     container_name:  mysql
+#     volumes:
+#     - mysql:/var/lib/mysql
+#   rabbitmq:
+#     image: rabbitmq:3
+#     container_name:  rabbitmq
+#     volumes:
+#     - rabbitmq:/var/lib/rabbitmq
+#     environment:
+#       RABBITMQ_DEFAULT_USER: roboshop
+#       RABBITMQ_DEFAULT_PASS: roboshop123
+#   user:
+#     build: ./user
+#     image: nikitha84/user:v1
+#     container_name: user
+#     depends_on:
+#       - mongodb
+#       - redis  
+#   cart:
+#     build: ./cart
+#     image: nikitha84/cart:v1
+#     container_name: cart
+#     depends_on:
+#       - catalogue
+#       - redis 
+#   shipping:
+#     build: ./shipping
+#     image: nikitha84/shiiping:v1
+#     container_name: shipping
+#     depends_on:
+#       - mysql
+#       - cart
+#   payment:
+#     build: ./payment
+#     image: nikitha84/payment:v1
+#     container_name: payment
+#     depends_on:
+#       - user
+#       - cart
+#       - rabbitmq
+#   frontend:
+#     build: ./frontend
+#     image: nikitha84/frontend:v1
+#     container_name: frontend
+#     ports: 
+#       - "80:80"
+#     depends_on: 
+#       - user
+#       - cart
+#       - catalogue
+#       - shipping
+#       - payment   
+# networks:
+#   default:
+#     driver: bridge
+#     name: roboshop
+#     external: false   #keep true if u have already created n/w manually  
+# volumes:
+#   mongodb:
+#   redis:
+#   mysql:
+#   rabbitmq:
